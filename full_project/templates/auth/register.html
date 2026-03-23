@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Research Synthesizer</title>
+{% load static %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f; --bg2: #161618; --bg3: #1e1e21;
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.18);
+    --text: #e8e6e0; --text-muted: #888580; --text-dim: #4a4845;
+    --accent: #c8a96e; --accent-dim: rgba(200,169,110,0.12);
+    --red: #e05c5c; --green: #4caf7d;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Figtree', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 40px; width: 100%; max-width: 400px;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .brand { text-align: center; margin-bottom: 32px; }
+  .brand-icon { font-size: 28px; color: var(--accent); display: block; margin-bottom: 8px; }
+  .brand-name { font-family: var(--font-serif); font-size: 26px; color: var(--text); }
+  .brand-name em { font-style: italic; color: var(--accent); }
+  .brand-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 12px; font-weight: 500;
+    color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  input[type="text"], input[type="password"] {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: var(--font-sans);
+    font-size: 14px; padding: 11px 14px; outline: none; transition: border-color 0.15s;
+  }
+  input:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--text-dim); }
+  .hint { font-size: 11px; color: var(--text-dim); margin-top: 5px; line-height: 1.4; }
+  .btn {
+    width: 100%; background: var(--accent); color: #0e0e0f;
+    border: none; border-radius: 8px; padding: 13px;
+    font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; margin-top: 8px;
+  }
+  .btn:hover { background: #d4b87e; transform: translateY(-1px); }
+  .footer-link {
+    text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-muted);
+  }
+  .footer-link a { color: var(--accent); text-decoration: none; }
+  .footer-link a:hover { text-decoration: underline; }
+  .errors { background: rgba(224,92,92,0.1); border: 1px solid rgba(224,92,92,0.3);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; color: var(--red); }
+  .errors ul { padding-left: 16px; margin-top: 4px; }
+  .errors li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <span class="brand-icon">⬡</span>
+    <div class="brand-name">Synth<em>AI</em>ze</div>
+    <div class="brand-sub">Create your account</div>
+  </div>
+
+  {% if form.errors %}
+    <div class="errors">
+      Please fix the errors below:
+      <ul>
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="id_username">Username</label>
+      <input type="text" name="username" id="id_username"
+        placeholder="Choose a username"
+        value="{{ form.username.value|default:'' }}" autofocus>
+      <div class="hint">Letters, digits, and @/./+/-/_ only.</div>
+    </div>
+    <div class="form-group">
+      <label for="id_password1">Password</label>
+      <input type="password" name="password1" id="id_password1"
+        placeholder="Create a password">
+      <div class="hint">At least 8 characters.</div>
+    </div>
+    <div class="form-group">
+      <label for="id_password2">Confirm Password</label>
+      <input type="password" name="password2" id="id_password2"
+        placeholder="Repeat your password">
+    </div>
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+
+  <div class="footer-link">
+    Already have an account? <a href="{% url 'login' %}">Sign in</a>
+  </div>
+</div>
+</body>
+</html>

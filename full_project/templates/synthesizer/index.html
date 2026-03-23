@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Synthesizer</title>
+{% load static %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">⬡ Synth<em>AI</em>ze</div>
+  <div class="nav-right">
+    <span class="nav-user">{{ request.user.username }}</span>
+    <a href="{% url 'logout' %}" class="nav-logout">Sign out</a>
+  </div>
+</nav>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">Synth<em>AI</em>ze</span>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-label">Research Focus</label>
+      <textarea id="focus" class="focus-input" placeholder="Optional: describe what you want to find out from these documents…" rows="3"></textarea>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-label">Report Style</label>
+      <div class="style-options">
+        <label class="style-option">
+          <input type="radio" name="style" value="comprehensive" checked>
+          <span class="style-card">
+            <span class="style-title">Comprehensive</span>
+            <span class="style-desc">All sections, full depth</span>
+          </span>
+        </label>
+        <label class="style-option">
+          <input type="radio" name="style" value="executive">
+          <span class="style-card">
+            <span class="style-title">Executive</span>
+            <span class="style-desc">Key insights only</span>
+          </span>
+        </label>
+        <label class="style-option">
+          <input type="radio" name="style" value="academic">
+          <span class="style-card">
+            <span class="style-title">Academic</span>
+            <span class="style-desc">Formal, citation-aware</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="section-label">Accepted Formats</label>
+      <div class="formats">
+        <span class="fmt">PDF</span>
+        <span class="fmt">TXT</span>
+        <span class="fmt">MD</span>
+        <span class="fmt">CSV</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="stat-row">
+        <span id="file-count-label">0 documents ready</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Upload zone -->
+    <section class="upload-section" id="upload-section">
+      <div class="upload-zone" id="drop-zone">
+        <div class="upload-inner">
+          <div class="upload-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path d="M20 4L20 28M20 4L12 12M20 4L28 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 30V34C6 35.1 6.9 36 8 36H32C33.1 36 34 35.1 34 34V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drop your research documents here</p>
+          <p class="upload-sub">or <button class="browse-btn" onclick="document.getElementById('file-input').click()">browse files</button></p>
+          <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.csv" style="display:none">
+        </div>
+      </div>
+
+      <!-- File list -->
+      <div class="file-list" id="file-list"></div>
+
+      <!-- Synthesize button -->
+      <button class="synthesize-btn" id="synthesize-btn" disabled onclick="startSynthesis()">
+        <span class="btn-text">Synthesize Research</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </section>
+
+    <!-- Results section -->
+    <section class="results-section" id="results-section" style="display:none">
+      <div class="results-header">
+        <div class="results-meta" id="results-meta"></div>
+        <div class="results-actions">
+          <button class="action-btn" onclick="copyReport()">Copy</button>
+          <button class="action-btn" onclick="downloadReport()">Download</button>
+          <button class="action-btn secondary" onclick="resetApp()">New synthesis</button>
+        </div>
+      </div>
+      <div class="report-container">
+        <div class="report-content" id="report-content"></div>
+        <div class="streaming-cursor" id="cursor"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
